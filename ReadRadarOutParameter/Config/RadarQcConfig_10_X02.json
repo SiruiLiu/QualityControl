@@ -1,0 +1,858 @@
+{
+  "JsonMessage": {
+    "Version": "Weather_XD_1.4",
+    "time": "2024-07-23",
+    "Comments": {
+      "Version": "[类型][波段][偏振]（D：双，S：单）[版本号]",
+      "time": "update,time",
+      "updateMessage": "新增双重频速度退模糊"
+    }
+  },
+  "QCSwitch": {
+    "isRadarDpps": 1,
+    "isRawZdrSmooth": 0,
+    "isLightningArrester": 0,
+    "isNoiseRemove": 3,
+    "isCalibrate": 1,
+    "isCorrection": 1,
+    "isGrobRemove": 1,
+    "isShipFilter": 0,
+    "isProcessDiscretePt": 1,
+    "isBadThreeWave": 1,
+    "isPhidpHvVel": 1,
+    "isRadarSmooth": 1,
+    "isVelDealiasing":1,
+    "isFillHole": 2,
+    "isRemovingBurr": 1,
+    "isBipolarZdrQc": 3,
+    "isBipolarCcQc": 2,
+    "isBipolarPhidpKdpQc": 1,
+    "isAttCorrection": 2,
+    "isSuperResolution": 0,
+    "isSeaClutter": 0,
+    "isStripeSmooth": 0,
+    "isResolutionChange": 0,
+    "isRingEchoRemove": 1,
+    "Comments": {
+      "isRadarDpps": "数据预处理开关，1为开启，0为关闭",
+      "isRawZdrSmooth": "raw zdr 平滑开关，1为开启，0为关闭",
+      "isLightningArrester": "避雷针遮挡，1为开启，0为关闭",
+      "isNoiseRemove": "噪声滤除开关，1：速度差值滤噪，2：信噪比滤噪，3：信噪比结合速度滤噪，0为关闭",
+      "isCalibrate": "强度定标开关,1：开启强度定标，0为关闭",
+      "isCorrection": "波束补偿开关,1：开启强度定标，0为关闭",
+      "isGrobRemove": "地物滤除开关,4：zdr地物滤除,1：贝叶斯地物滤除，0为关闭",
+      "isShipFilter": "船杂波滤除开关,1为开启，0为关闭",
+      "isProcessDiscretePt": "离散点滤除开关,1 PPI离散点滤除，0为关闭",
+      "isBadThreeWave": "副瓣滤除，1为开启，0为关闭",
+      "isPhidpHvVel": "Phidp修正hvVel,1：开启，0为关闭",
+      "isRadarSmooth": "数据平滑，1为开启，0为关闭",
+      "isVelDealiasing": "速度退模糊开关,1：单重频速度退模糊，2：双重频速度退模糊，0为关闭",
+      "isFillHole": "数据填充，1为开启，0为关闭",
+      "isRemovingBurr": "毛刺滤除，1为开启，0为关闭",
+      "isBipolarZdrQc": "zdr质控，1为开启，0为关闭",
+      "isBipolarCcQc": "cc质控，1为开启，0为关闭",
+      "isBipolarPhidpKdpQc": "phidp & kdp质控，1为开启，0为关闭",
+      "isAttCorrection": "衰减订正开关，2为kdp衰减订正，0为关闭",
+      "isSuperResolution": "数据超分辨，1为开启，0为关闭",
+      "isSeaClutter": "海杂波滤除，1为开启，0为关闭",
+      "isStripeSmooth": "条纹状回波处理，【双重频专用】，1为开启，0为关闭",
+      "isResolutionChange": "分辨率修改，1为开启，0为关闭",
+      "isRingEchoRemove": "环状回波滤除，1为开启，0为关闭"
+    }
+  },
+  "isCorrection": {
+    "title": "校正文件路径",
+    "settingPath": "G:\\QcTest\\BadThreeWayRemove\\QcExeTest\\SX_LJJ_BingXingTest\\Config\\calibration_10_ZK409.csv",
+    "CorrecteSwitch": {
+      "isZdrCorrecte": 1,
+      "isDbzCorrecte": 1,
+      "isCcCorrecte": 0,
+      "Comments": {
+        "left": "补偿值加到对应物理量"
+      }
+    }
+  },
+  "isPhidpHvVel": {
+    "title": "速度修正判断",
+    "isPhidpHvVel_01": {
+      "HvBegbinFold": 0,
+      "Comments": {
+        "HvBegbinFold": "速度底层折叠标志，0：底层发生了折叠，1：正常"
+      }
+    }
+  },
+  "isCalibrate": {
+    "title": "强度定标",
+    "isCalibrate_01": {
+      "factor": -77,
+      "Comments": {
+        "factor": "强度定标值"
+      }
+    }
+  },
+  "isNoiseRemove": {
+    "title": "噪声滤除算法，NoiseOffset为噪声偏移",
+    "Height": 18,
+    "isNoiseRemove_01": {
+      "title": "速度差值滤噪",
+      "medianRange": 5,
+      "medianThreshold": 6,
+      "medianRatio": 0.14,
+      "Comments": {
+        "medianRange": "开窗大小",
+        "medianThreshold": "判断阈值",
+        "medianRatio": "窗口内比率"
+      }
+    },
+    "isNoiseRemove_02": {
+      "title": "信噪比滤噪",
+      "NoiseOffset": 2,
+      "Comments": {
+        "NoiseOffset": "噪声增益"
+      }
+    },
+    "isNoiseRemove_03": {
+      "title": "信噪比结合速度滤噪",
+      "st1": 5,
+      "st2": 10,
+      "vt": 7,
+      "azWinds": 1,
+      "binWinds": 5,
+      "Comments": {
+        "st1": "阈值1",
+        "st2": "阈值1",
+        "vt": "阈值1",
+        "azWinds": "方位方向开窗",
+        "binWinds": "径向方向开窗"
+      }
+    },
+    "isNoiseRemove_04": {
+      "title": "信噪比滤噪",
+      "NoiseOffset": 5,
+      "Comments": {
+        "NoiseOffset": "噪声增益"
+      }
+    }
+  },
+  "isLightningArrester": {
+    "isLightningArrester_01": {
+      "left": [
+        105,
+        218,
+        303
+      ],
+      "right": [
+        118,
+        230,
+        318
+      ],
+      "Comments": {
+        "left": "每个避雷针的左侧，前侧方位角度",
+        "right": "每个避雷针的右侧，后侧方位角度"
+      }
+    }
+  },
+  "isRadarSmooth": {
+    "title": "数据平滑模块",
+    "isRadarSmooth_01": {
+      "az_winds": 0,
+      "bin_winds": 5,
+      "SnrVpt1": 10,
+      "SnrVpt2": 20,
+      "DataMeanDiffVpt": {
+        "Dbz": 5,
+        "Vel": 2,
+        "Spw": 1,
+        "Cc": 0.05,
+        "Zdr": 0.5,
+        "Phidp": 5,
+        "Kdp": 0.1
+      },
+      "DataMeanDiffOffset": {
+        "Dbz": 3,
+        "Vel": 0.5,
+        "Spw": 0.5,
+        "Cc": 0.03,
+        "Zdr": 0.2,
+        "Phidp": 3,
+        "Kdp": 0.05
+      },
+      "Comments": {}
+    }
+  },
+  "isProcessDiscretePt": {
+    "title": "离散点滤除开关,1 PPI离散点滤除",
+    "isProcessDiscretePt_01": {
+      "discrtArea": 100,
+      "Comments": {
+        "discrtArea": "离散点滤除面积"
+      }
+    }
+  },
+  "isShipFilter": {
+    "title": "船杂波滤除开关,1 开启,0 关闭",
+    "Angle": 6,
+    "waveShape1": 20,
+    "waveShape2": 30,
+    "ShipBodyFilter": true,
+    "core_snr_diff_median_th": 15,
+    "snr_diff_median_th": 10,
+    "texture_data_th": 0,
+    "vgz_data_th": -10,
+    "body_sqi_data_th": 0,
+    "velv_diff_velv_median_th": 10,
+    "ShipPulseCompressionFilter": true,
+    "ShipPulseCompressionFilterCond": true,
+    "velv_diff_ShipBody_velv_data_th": 3,
+    "PC_sqi_data_th": 0.8,
+    "PC_linalg_data_th": 500,
+    "PC_texture_data_th": 0,
+    "ShipPulseCompressionEdgeZoneCond": true,
+    "PCEdge_dp_std_data_th": 50,
+    "PCEdge_vel_std_data_th": 5,
+    "PCEdge_velv_std_data_th": 1,
+    "PCEdge_sqi_data_th": 0.8,
+    "PCEdge_linalg_data_th": 350,
+    "PulseCompressionSuppress": false,
+    "spikeRFIFilter": true,
+    "spike_az_win": 2,
+    "spike_valid_point_rate_th": 0.05,
+    "isFlakyFilter": true,
+    "flakyRate_th": 0.2,
+    "lsdFilter": true,
+    "isFill": true,
+    "fill_el_step": 1,
+    "fill_az_step": 5,
+    "fill_range_step": 20,
+    "fill_th_type": "Rate",
+    "validRateLimit": 0.1,
+    "validSumLimit": 45,
+    "interpMethod": "Median",
+    "isWhileGrob": true,
+    "Comments": {
+      "Angle": "仰角限制",
+      "waveShape1": "波形图偏移值",
+      "waveShape2": "波形图偏移值",
+      "ShipBodyFilter": "船舶区域开关",
+      "core_snr_diff_median_th": "船舶核心信噪与中值差值阈值",
+      "snr_diff_median_th": "信噪与中值差值阈值",
+      "texture_data_th": "反射率纹理阈值",
+      "vgz_data_th": "vgz阈值",
+      "body_sqi_data_th": "sqi阈值",
+      "velv_diff_velv_median_th": "vv速度阈值",
+      "ShipPulseCompressionFilter": "脉压区开关",
+      "ShipPulseCompressionFilterCond": "脉压取条件开关",
+      "PC_sqi_data_th": "脉压区sqi阈值",
+      "PC_linalg_data_th": "脉压区欧几里得距离阈值",
+      "PC_texture_data_th": "脉压区反射率纹理阈值",
+      "PCEdge_dp_std_data_th": "脉压区边缘phidp阈值",
+      "PCEdge_vel_std_data_th": "脉压区边缘速度阈值",
+      "PCEdge_velv_std_data_th": "脉压区边缘velv阈值",
+      "PCEdge_sqi_data_th": "脉压区边缘sqi阈值",
+      "PCEdge_linalg_data_th": "脉压区边缘欧几里得距离阈值",
+      "PulseCompressionSuppress": "信噪抑制",
+      "spikeRFIFilter": "尖峰滤波开关",
+      "spike_az_win": "径向开窗大小",
+      "spike_valid_point_rate_th": "有效点比例",
+      "isFlakyFilter": "层状滤波开关",
+      "flakyRate_th": "滤除有效点比例",
+      "lsdFilter": "离散点滤除",
+      "isFill": "填充开关",
+      "fill_el_step": "填充窗口-仰角",
+      "fill_az_step": "填充窗口-方位",
+      "fill_range_step": "填充窗口-径向",
+      "validRateLimit": "有效点比例",
+      "interpMethod": "插值方式,Median中值 MedOrMean中值或均值 Near 临近插值",
+      "isWhileGrob": "是否结合地物滤除"
+    }
+  },
+  "isGrobRemove": {
+    "title": "地物滤除开关,1 贝叶斯地物滤除",
+    "isGrobRemove_01": {
+      "DistanceLimit": 3,
+      "LowRangeLimit": 250,
+      "HighRangeLimit": 150,
+      "WeightRemoveSpikeOrWide": 250,
+      "Angle": 57,
+      "Window": {
+        "TextureWindAz": 2,
+        "TextureWindBin": 5,
+        "ZdrWindAz": 2,
+        "ZdrWindBin": 5,
+        "PhidpWindAz": 0,
+        "PhidpWindBin": 5,
+        "VelvWindAz": 0,
+        "VelvWindBin": 10,
+        "ZdrBeamDiffWindAz": 5,
+        "ZdrBeamDiffWindBin": 5,
+        "DpBeamDiffWindAz": 5,
+        "DpBeamDiffWindBin": 5,
+        "Comments": {
+          "Angle": "高低层仰角限制",
+          "TextureWindAz": "反射率纹理横向开窗大小",
+          "TextureWindBin": "反射率纹理径向开窗大小",
+          "ZdrWindAz": "Zdr横向开窗大小",
+          "ZdrWindBin": "Zdr径向开窗大小",
+          "PhidpWindAz": "phidp横向开窗大小",
+          "PhidpWindBin": "phidp径向开窗大小",
+          "VelvWindAz": "速度横向开窗大小",
+          "VelvWindBin": "速度径向开窗大小",
+          "ZdrBeamDiffWindAz": "Zdr波束间差异横向开窗大小",
+          "ZdrBeamDiffWindBin": "Zdr波束间差异径向开窗大小",
+          "DpBeamDiffWindAz": "phidp波束间差异横向开窗大小",
+          "DpBeamDiffWindBin": "phidp波束间差异径向开窗大小"
+        }
+      },
+      "UnsaturatedPulsePressure": {
+        "title": "不饱和脉压参数",
+        "ZdrStd": 2.2,
+        "ValidPoint": 4,
+        "ZdrMinThresholdValue": -3,
+        "ZdrMaxThresholdValue": 1.5,
+        "PhidpThresholdValue": 90,
+        "Cycle": 360,
+        "StandardThresholdValue": 30,
+        "Comments": {
+          "ZdrStd": "zdr标准差约束",
+          "ValidPoint": "横向开窗有效点数限制",
+          "ZdrMinThresholdValue": "最小zdr参考阈值",
+          "ZdrMaxThresholdValue": "最大zdr参考阈值",
+          "PhidpThresholdValue": "phidp参考阈值",
+          "Cycle": "周期",
+          "StandardThresholdValue": "滤除阈值之上的一个极大值"
+        }
+      },
+      "BayesParam": {
+        "spike": {
+          "LowRemoveThresholdValue": 12,
+          "HighRemoveThresholdValue": 16
+        },
+        "wide": {
+          "LowRemoveThresholdValue": 16,
+          "HighRemoveThresholdValue": 24
+        }
+      },
+      "Weight": {
+        "Texture": {
+          "spike": 1,
+          "wide": 1
+        },
+        "Rva": {
+          "spike": 3,
+          "wide": 3
+        },
+        "Vgz": {
+          "spike": 1,
+          "wide": 1
+        },
+        "ZdrStd": {
+          "spike": 4,
+          "wide": 4
+        },
+        "PhidpStd": {
+          "spike": 5,
+          "wide": 5
+        },
+        "VelvStd": {
+          "spike": 8,
+          "wide": 5
+        }
+      },
+      "HighWeight": {
+        "Texture": {
+          "spike": 1,
+          "wide": 1
+        },
+        "Rva": {
+          "spike": 3,
+          "wide": 3
+        },
+        "Vgz": {
+          "spike": 1,
+          "wide": 1
+        },
+        "ZdrStd": {
+          "spike": 4,
+          "wide": 4
+        },
+        "PhidpStd": {
+          "spike": 5,
+          "wide": 5
+        },
+        "VelvStd": {
+          "spike": 8,
+          "wide": 5
+        }
+      },
+      "Comments": {
+        "DistanceLimit": "地物滤除开启最低距离",
+        "LowRangeLimit": "低仰角距离库限制",
+        "HighRangeLimit": "高仰角距离库限制",
+        "Angle": "低仰角读书限制"
+      }
+    }
+  },
+  "isVelDealiasing": {
+    "title": "速度退模糊",
+    "isVelDealiasing_01": {
+      "connected_domain_size": 400,
+      "VmaxVn": 1,
+      "Subjectivity": {
+        "isSubjectivity": 0,
+        "AzRangeArea": [
+          [
+            "0.75-180-20-30",
+            "0.75-180-30-40"
+          ],
+          [
+            "2.25-180-20-30",
+            "0.75-180-30-40"
+          ],
+          [
+            "3.75-180-20-30",
+            "0.75-180-30-40",
+            "0.75-180-30-40"
+          ],
+          [
+            "3.75-180-20-30"
+          ]
+        ],
+        "Comments": {
+          "AzRangeArea": "[编号：仰角层 + 1]：[仰角度数-方位角度数-起始距离（km）-结束距离（km）]"
+        }
+      },
+      "IsolatedEchoes": {
+        "valid_distance": 15000,
+        "max_angle": 60,
+        "first_layer_limits": [
+          5000,
+          30,
+          5000
+        ],
+        "second_layer_limits": [
+          5000,
+          10000,
+          45,
+          7000
+        ],
+        "third_layer_limits": [
+          10000,
+          20000,
+          60,
+          10000
+        ],
+        "forth_layer_limits": [
+          20000,
+          60,
+          15000
+        ],
+        "angle_radial_diff_low": 30,
+        "angle_radial_diff_high": 45,
+        "alpha_1": 0.3,
+        "alpha_2": 0.4,
+        "alpha_3": 0.5
+      },
+      "IsolatedEchoes_CounterClockWise": {
+        "valid_distance": 15000,
+        "max_angle": 60,
+        "first_layer_limits": [
+          5000,
+          30,
+          5000
+        ],
+        "second_layer_limits": [
+          5000,
+          10000,
+          45,
+          7000
+        ],
+        "third_layer_limits": [
+          10000,
+          20000,
+          60,
+          10000
+        ],
+        "forth_layer_limits": [
+          20000,
+          60,
+          15000
+        ],
+        "angle_radial_diff_low": 30,
+        "angle_radial_diff_high": 45,
+        "alpha_1": 0.3,
+        "alpha_2": 0.4,
+        "alpha_3": 0.5
+      },
+      "Comments": {
+        "connected_domain_size": "连通域总点数",
+        "valid_distance": "孤立回波找相邻回波判断的有效距离",
+        "max_angle": "参考点与当前的允许的最大角度差",
+        "first_layer_limits": "判断阈值层一",
+        "second_layer_limits": "判断阈值层二",
+        "third_layer_limits": "判断阈值层三",
+        "forth_layer_limits": "判断阈值层四",
+        "angle_radial_diff_low": "角度差异阈值1",
+        "angle_radial_diff_high": "角度差异阈值2",
+        "alpha": "待处理速度和参考速度之间的阈值参数"
+      }
+    },
+    "isVelDealiasing_02": {
+      "ReErrorBinThreshold": 3,
+      "ReErrorAziThreshold": 5,
+      "DPRFVelThreshold": 5,
+      "DPRFVelVn": 2,
+      "DPRFVelRangeThreshold": 10,
+      "DPRFVelSmoothThreshold": 10,
+      "Comments": {
+        "ReErrorBinThreshold": "径向异常点去除阈值",
+        "ReErrorAziThreshold": "方位异常点去除阈值",
+        "DPRFVelThreshold": "双重频速度退模糊阈值",
+        "DPRFVelVn": "Vn",
+        "DPRFVelRangeThreshold": "双重频速度退模糊中值滤波阈值",
+        "DPRFVelSmoothThreshold": "数据平滑阈值"
+      }
+    }
+  },
+  "isBipolarZdrQc": {
+    "title": "Zdr质控",
+    "isBipolarZdrQc_01": {
+      "title": "zdrqc",
+      "VarVpt01": 4,
+      "VarVpt02": 6,
+      "VarVpt03": 10,
+      "Comments": {
+        "VarVpt01": "snr[0,10]区间方差的阈值",
+        "VarVpt02": "snr[10,25]区间方差的阈值",
+        "VarVpt03": "snr>=25方差的阈值"
+      }
+    },
+    "isBipolarZdrQc_02": {
+      "title": "zdrqc_gaussian",
+      "gaussian_kenerl": 1,
+      "range_th": 3,
+      "az_th": 2,
+      "gaussian_param": {
+        "az_win": 2,
+        "bin_win": 9,
+        "sigma_x": 1,
+        "sigma_y": 0.5
+      },
+      "Comments": {
+        "gaussian_kenerl": "动态高斯平滑权重开关",
+        "range_th": "径向波动异常值剔除阈值",
+        "az_th": "方位波动异常值剔除阈值",
+        "az_win": "高斯平滑方位开窗大小",
+        "bin_win": "高斯平滑径向开窗大小",
+        "sigma_x": "高斯平滑径向系数阈值",
+        "sigma_y": "高斯平滑方位系数阈值"
+      }
+    },
+    "isBipolarZdrQc_03": {
+      "title": "zdrqc_just_remove",
+      "remove_thr1": 2,
+      "remove_thr2": 3,
+      "Comments": {
+        "remove_thr1": "左右开窗的滤除阈值",
+        "remove_thr2": "单侧滤除阈值"
+      }
+    }
+  },
+  "isBipolarCcQc": {
+    "title": "cc质控",
+    "Subjectivity": {
+      "isSubjectivity": 0,
+      "Exception": [
+        0.0,
+        0.93
+      ],
+      "Standard": [
+        0.95,
+        0.99
+      ],
+      "zeor_layer_height": [
+        4500,
+        5500
+      ]
+    },
+    "isBipolarCcQc_01": {
+      "title": "cc质控",
+      "isCcSqrt": 1,
+      "SnrCorrectCc": 0.9
+    },
+    "isBipolarCcQc_02": {
+      "title": "cc质控_只滤除异常点",
+      "RemoveThr": 0.9,
+      "RemoveRatio": 0.7,
+      "Comments": {
+        "RemoveThr": "滤除阈值",
+        "RemoveRatio": "滤除比率"
+      }
+    }
+  },
+  "isBipolarPhidpKdpQc": {
+    "title": "phidp、kdp质控",
+    "isBipolarPhidpKdpQc_01": {
+      "SnrStdVpt": 5,
+      "phidp_snr_limit": 10,
+      "kdp_snr_limit": 10,
+      "kdp_dbz_limit": 15,
+      "window_size_base": 10,
+      "kdp_filter_threshold": 0.1,
+      "zeor_layer_height": 5000,
+      "Comments": {
+        "phidp_snr_limit": "phidp信噪阈值",
+        "kdp_snr_limit": "kdp信噪阈值",
+        "kdp_dbz_limit": "kdp反射率阈值",
+        "window_size_base": "窗口基数",
+        "kdp_filter_threshold": "kdp过滤阈值",
+        "zeor_layer_height": "零度层高度(单位：m)"
+      }
+    }
+  },
+  "isAttCorrection": {
+    "isAttCorrection_02": {
+      "AttParam": [
+        [
+          0.3,
+          0.26058876,
+          0.21579435,
+          0.19434075,
+          0.1884149
+        ],
+        [
+          0.28,
+          0.26037415,
+          0.21133109,
+          0.1892706,
+          0.17230865
+        ],
+        [
+          0.27,
+          0.25539877,
+          0.21196434,
+          0.19330327,
+          0.17605854
+        ],
+        [
+          0.26,
+          0.23708239,
+          0.20787472,
+          0.19335474,
+          0.17349548
+        ]
+      ],
+      "ZdrAttParam": {
+        "ZdrPiaLimit": 4,
+        "ZdrAttR": 0.16,
+        "ZdrAttD": 1
+      },
+      "DbzAttParam": {
+        "DbzPiaLimit": 19,
+        "DbzLimt": 65
+      }
+    },
+    "Comments": {
+      "AttParam": "Kdp衰减订正系数"
+    }
+  },
+  "isRemovingBurr": {
+    "title": "毛刺滤除",
+    "isRemovingBurr_01": {}
+  },
+  "isBadThreeWave": {
+    "title": "副瓣滤除",
+    "RemoveHeight": {
+      "isRemoveSwitch": 1,
+      "height": 18
+    },
+    "isBadThreeWave_01": {
+      "el_limit": 17,
+      "useCcOrPhidp": 2,
+      "snrMax_limit": 30,
+      "snrValidSum_limit": 10,
+      "snrDiff_min": 20,
+      "snrDiff_max": 100,
+      "vel_std_limit": 5,
+      "phidp_std_limit": 50,
+      "cc_std_limit": 0.25,
+      "vertical_valid_limit": 0.3,
+      "height_limit": 5,
+      "range_validnum_limit": 100,
+	  "el_limit_1": 30
+      "L_easing": 2,
+      "N_RANGE_easing": 30,
+      "RANGE_FRAC_LIM_easing": 0.3,
+      "connectivity": 4,
+      "AreaLimit1": 0,
+      "AreaLimit2": 300,
+      "isDiscrete": 1,
+      "Comments": {
+        "el_limit": "最低仰角限制",
+        "useCcOrPhidp": "使用cc或phidp, 0 使用phidp_std, 1 使用cc_std, 其它 使用phidp_std或cc_std",
+        "snrMax_limit": "筛选SNRMax的阈值",
+        "snrValidsum_limit": "筛选SNRValidSum(有效点)的阈值",
+        "snrDiff_min": "SNRMean与SNRMaxMean之差SNRDIFF阈值下限",
+        "snrDiff_max": "SNRMean与SNRMaxMean之差SNRDIFF阈值上限",
+        "vel_std_limit": "vel标准差阈值",
+        "phidp_std_limit": "phidp标准差阈值",
+        "cc_std_limit": "cc标准差阈值",
+        "vertical_valid_limit": "el_limit仰角之上有效点比例阈值",
+        "height_limit": "高度限制",
+        "range_validnum_limit": "snr径向上开窗有效点阈值",
+        "L_easing": "仰角开窗阈值",
+        "N_RANGE_easing": "径向开窗阈值",
+        "RANGE_FRAC_LIM_easing": "RHI判断阈值",
+        "connectivity": "连通域方向个数",
+        "AreaLimit1": "连通域面积起始",
+        "AreaLimit2": "连通域面接结束",
+        "isDiscrete": "三波位滤除后是否进行离散点滤除"
+      },
+      "RemoveHeight": 18
+    }
+  },
+  "isFillHole": {
+    "title": "填充开关,1 空洞填充",
+    "isFillHole_01": {
+      "snrMin": 5,
+      "azWinds": 1,
+      "binWinds": 5,
+      "holeRatio": 0.1,
+      "holrRange": 1,
+      "doublBiasElWinds": 1,
+      "doublBiasAzWinds": 2,
+      "doublBiasBinWinds": 5,
+      "Comments": {
+        "snrMin": "填充的最小强度",
+        "elWinds": "仰角上开窗大小",
+        "azWinds": "方位角上开窗大小",
+        "binWinds": "径向上开窗大小",
+        "holeRatio": "填充窗口内有效点比例",
+        "holrRange": "填充窗口",
+        "doublBiasElWinds": "仰角上开窗大小",
+        "doublBiasAzWinds": "方位角上开窗大小",
+        "doublBiasBinWinds": "径向上开窗大小"
+      }
+    },
+    "isFillHole_02": {
+      "snrMin": 10,
+      "azWinds": 1,
+      "binWinds": 5,
+      "holeRatio": 0.1,
+      "holrRange": 1,
+      "doublBiasElWinds": 1,
+      "doublBiasAzWinds": 2,
+      "doublBiasBinWinds": 5,
+      "ltysnrMinFlag": 0,
+      "ltyArea": 100,
+      "Comments": {
+        "snrMin": "填充的最小强度",
+        "azWinds": "方位角上开窗大小",
+        "binWinds": "径向上开窗大小",
+        "holeRatio": "填充窗口内有效点比例",
+        "holrRange": "填充窗口",
+        "doublBiasElWinds": "仰角上开窗大小",
+        "doublBiasAzWinds": "方位角上开窗大小",
+        "doublBiasBinWinds": "径向上开窗大小",
+        "ltyArea": "连通域总点数",
+        "ltysnrMinFlag": "信噪比限制"
+      }
+    }
+  },
+  "isSuperResolution": {
+    "title": "超分开关,1 开启超分",
+    "isSuperResolution_01": {
+      "minAngleDiff": 3,
+      "type": "can",
+      "Method": 1,
+      "Comments": {
+        "minAngleDiff": "填充的最小强度",
+        "type": "文件的类型",
+        "Method": "1代表除dp和vel之外其他做均值，0代表旧方法"
+      }
+    }
+  },
+  "isSeaClutter": {
+    "title": "海杂波开关,1 开启海杂波滤除",
+    "isSeaClutter_01": {
+      "isRestrictAzimuth": 1,
+      "azimuth": {
+        "start_az": 30,
+        "end_az": 220
+      },
+      "elLimit": 4,
+      "weight": {
+        "dp_std": 2,
+        "cc_avg": 0.5,
+        "fobp": 1.5
+      },
+      "filterValue": 0,
+      "doDiscrete": 0,
+      "Comments": {
+        "isRestrictAzimuth": "填充的最小强度",
+        "azimuth": "方位限制，1为开始方位限制，并设置起始与结束方位，0为不做方位限制",
+        "elLimit": "仰角限制(度数)",
+        "Weight": "各特征量权重",
+        "filterValue": "滤除阈值",
+        "doDiscrete": "1代表在海杂波滤除后还要在进行一次离散点滤除，0则表示不进行离散点滤除"
+      }
+    }
+  },
+  "isStripeSmooth": {
+    "title": "双重频谱宽、Cc平滑开关,1 开启",
+    "isStripeSmooth_01": {
+      "isStripeSmooth_Spw": 1,
+      "isStripeSmooth_Cc": 1,
+      "StripeSpw_interp_round_01": {
+        "DPRF_FLAG_SELF_flag": 1,
+        "win_range": 5,
+        "win_azi": 1,
+        "threthold": 0.7
+      },
+      "StripeSpw_interp_round_02": {
+        "DPRF_FLAG_SELF_flag": 2,
+        "win_range": 2,
+        "win_azi": 1,
+        "threthold": 0.5
+      },
+      "StripeCc_interp": {
+        "DPRF_FLAG_SELF_flag": 1,
+        "win_azi": 1,
+        "win_range": 0
+      },
+      "StripeCc_smooth": {
+        "win_azi": 1,
+        "win_range": 20,
+        "threthold": 0.05,
+        "percentile": 70
+      }
+    }
+  },
+  "isResolutionChange": {
+    "title": "升降分辨率开关,1 开启",
+    "value": 1,
+    "stepThreshold": 1.3,
+    "vel_sth": 11,
+    "Comments": {
+      "value": "分辨率值",
+      "stepThreshold": "分辨率步长阈值，在分辨率升高时起效",
+      "vel_sth": "速度阈值"
+    }
+  },
+  "isRingEchoRemove": {
+    "title": "环状回拨滤除,1 开启",
+    "range_th": 200,
+    "win_az": 1,
+    "win_range": 5,
+    "min_dp_std": 0.2,
+    "max_dp_std": 0.8,
+    "snr_th": 30,
+    "Comments": {
+      "range_th": "近端取点数限制",
+      "win_azi": "方位上开窗大小",
+      "win_range": "径向上开窗大小",
+      "min_dp_std": "dp最小阈值",
+      "max_dp_std": "dp最大阈值",
+      "snr_th": "信噪阈值"
+    }
+  }
+}

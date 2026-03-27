@@ -1,0 +1,483 @@
+{
+  "Read": {
+    "title": "用作bin文件解析",
+    "beamPosNum": 8,
+    "Polarization": 4,
+    "azOffset": -2.222,
+    "azOffsetRaw": 0,
+    "LogResolution": 30,
+    "DopplerResolution": 30,
+    "TimeResolution": 60,
+    "OutMaxDbz": 165,
+    "OutMaxLocation": 15,
+    "OutZdrValue": 0,
+    "Comments": {
+      "beamPosNum": "数据的波位个数",
+      "Polarization": "极化方式 1 – 水平极化 2 – 垂直极化 3 – 水平/垂直同时 4 – 水平/垂直交替",
+      "azOffset": "读取bin文件（信处上传的）时，采用的方位角偏移，外部参数输入",
+      "azOffsetRaw": "读取Raw、can文件时，采用的方位角偏移，一般情况都是为0.",
+      "LogResolution": "径向分辨率，一般为30",
+      "DopplerResolution": "径向分辨率，一般为30",
+      "TimeResolution": "时间分辨率，监控端自行设置"
+    }
+  },
+  "BeamParam": {
+    "title": "每个波位对应的相关参数",
+    "beamNum": [
+      1,
+      1,
+      1,
+      2,
+      4,
+      4,
+      10,
+      16
+    ],
+    "in_out_index": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ValidPoint_01": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ValidPoint_02": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ValidPoint_03": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "firstElv": [
+      0.75,
+      2.25,
+      3.75,
+      5.25,
+      8.25,
+      14.25,
+      20.25,
+      35.25
+    ],
+    "AngularResolution": [
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+    ],
+    "beamWidth": [
+      1.5,
+      1.5,
+      1.5,
+      4.5,
+      7.5,
+      7.5,
+      16.5,
+      25.5
+    ],
+    "dbz_Offset": [
+      -2.08,
+      -1.39,
+      -0.58,
+      -0.5,
+      -2.8,
+      -2.8,
+      -5.8,
+      -7.8
+    ],
+    "pulseNarrow1": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "pulseNarrow2": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "pulseWide1": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "pulseWide2": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "pulseWidthNarrow1": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "pulseWidthNarrow2": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "pulseWidthWide1": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "pulseWidthWide2": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "PRTnarrow1": [
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80
+    ],
+    "PRTnarrow2": [
+      106.7,
+      106.7,
+      106.7,
+      106.7,
+      106.7,
+      106.7,
+      106.7,
+      106.7
+    ],
+    "PRTwide1": [
+      350,
+      350,
+      350,
+      350,
+      350,
+      350,
+      350,
+      350
+    ],
+    "PRTwide2": [
+      467,
+      467,
+      467,
+      467,
+      467,
+      467,
+      467,
+      467
+    ],
+    "Comments": {
+      "beamNum": "每个波位对应波束个数",
+      "in_out_index": "每个波位对应的窄脉冲取点个数",
+      "firstElv": "每个波位的起始角度",
+      "AngularResolution": "每个波位的角度波束间隔",
+      "beamWidth": "波束宽度",
+      "dbz_Offset": "强度偏移量",
+      "pulseNarrow1": "积累点数-CPI1-窄脉冲.",
+      "pulseNarrow2": "积累点数-CPI2-窄脉冲",
+      "pulseWide1": "积累点数-CPI1-宽脉冲",
+      "pulseWide2": "积累点数-CPI2-宽脉冲",
+      "pulseWidthNarrow1": "脉冲宽度-CPI1-窄脉冲",
+      "pulseWidthNarrow2": "脉冲宽度-CPI2-窄脉冲",
+      "pulseWidthWide1": "脉冲宽度-CPI1-宽脉冲",
+      "pulseWidthWide2": "脉冲宽度-CPI2-宽脉冲",
+      "PRTnarrow1": "重复频率-CPI1-窄脉冲",
+      "PRTnarrow2": "重复频率-CPI2-窄脉冲",
+      "PRTwide1": "重复频率-CPI1-宽脉冲",
+      "PRTwide2": "重复频率-CPI2-宽脉冲"
+    }
+  },
+  "Write": {
+    "title": "用作新标准格式写出",
+    "CompressFlag": ".bz2",
+    "OriginalRaw": 0,
+    "MODE": {
+      "title": "",
+      "RhiFlag": 0
+    },
+    "METEOROLOGYCHARACTER": {
+      "Dual": {
+        "raw": [
+          "dbz",
+          "v",
+          "w",
+          "cc",
+          "zdr",
+          "dp",
+          "vc"
+        ],
+        "can": [
+          "dbz",
+          "v",
+          "w",
+          "cc",
+          "zdr",
+          "dp",
+          "kdp",
+          "snrh",
+          "dbt",
+		  "zc",
+		  "vc",
+		  "zdrc"
+        ]
+      },
+      "Single": {
+        "raw": [
+          "dbz",
+          "v",
+          "w"
+        ],
+        "can": [
+          "dbz",
+          "v",
+          "w",
+          "snrh",
+          "dbt"
+        ]
+      }
+    },
+    "SITECONFIGURATION": {
+      "title": "站点配置块",
+      "SiteCode": "ZK409",
+      "SiteName": "ShaoXing_ZK409",
+      "Latitude": 29.39327777777778,
+      "Longitude": 120.83975,
+      "AntennaHeight": 570.1,
+      "GroundHeight": 560.1,
+      "Frequency": 9437,
+      "AntennaType": 1,
+      "TRNumber": 64,
+      "RDAVersion": 131328,
+      "RadarType": 70,
+      "Comments": {
+        "SiteCode": "站号具有唯一性，用来区别不同的雷达站，如Z9010",
+        "SiteName": "站点名称，使用拼音、下划线、雷达站号相结合的方法，如BeiJing_Z9010",
+        "Latitude": "雷达站天线所在位置纬度",
+        "Longitude": "雷达站天线所在位置经度",
+        "AntennaHeight": "天线馈源水平时海拔高度",
+        "GroundHeight": "雷达塔楼地面海拔高度",
+        "Frequency": "雷达工作中心频率",
+        "AntennaType": "天线类型 1 波导裂缝天线,2  微带天线",
+        "TRNumber": "收发单元数量",
+        "RDAVersion": "RDA版本号",
+        "RadarType": "雷达类型 7–SPAR 8–SPARD 43–CPAR 44–CPARD 69–XPAR 70–XPARD"
+      }
+    },
+    "TASKCONFIGURATION": {
+      "title": "任务配置块",
+      "TaskName": "VCP21D",
+      "ScanType": 0,
+      "RayOrder": 1,
+      "Comments": {
+        "TaskName": "任务名称",
+        "ScanType": "扫描任务类型 0 – 体扫 1–单层PPI 2 – 单层RHI 3 – 单层扇扫 4 – 扇体扫 5 – 多层RHI 6 – 手工扫描",
+        "RayOrder": "径向数据排序 0 – 按径向采集时间排序 1 – 按先方位后俯仰方式排序"
+      }
+    },
+    "BEAMCONFIGURATION": {
+      "title": "站点配置块",
+      "BeamType": 1,
+      "SubPulseNumber": 2,
+      "TxBeamDirect": [
+        0.75,
+        2.25,
+        3.75,
+        6,
+        10.5,
+        16.5,
+        27,
+        46.5
+      ],
+      "TxBeamWidthH": 1.6,
+      "TxBeamWidthV": [
+        1.5,
+        1.5,
+        1.5,
+        3,
+        6,
+        6,
+        15,
+        24
+      ],
+      "TxBeamGain": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "Comments": {
+        "BeamType": "扫描波束类型 1 – 宽波束 2 – 窄波束",
+        "SubPulseNumber": "子脉冲数量 主工作脉冲和补盲子脉冲数量总和，以下按作用距离由远及近排列",
+        "TxBeamDirect": "发射波束中心的俯仰角指向",
+        "TxBeamWidthH": "发射波束水平宽度",
+        "TxBeamWidthV": "发射波束垂直宽度",
+        "TxBeamGain": "发射波束中心增益"
+      }
+    },
+    "SUBPULSECONFIGURATION": {
+      "title": "子脉冲配置块",
+      "SubPulseStrategy": 1,
+      "SubPulseModulation": 1,
+      "SubPulseFrequency": 60,
+      "SubPulseBandWidth": 5,
+      "SubPulseWidth": 40000,
+      "HorNoiseTemperature": 97,
+      "VerNoiseTemperature": 97,
+      "PulsePoint": 1472,
+      "Comments": {
+        "SubPulseStrategy": "子脉冲策略 0=频分 1=时分 ",
+        "SubPulseModulation": "子脉冲调制方式 0=单载频 1=线性正调频ULFM 2=线性负调频DLFM 3=非线性正调频UNLFM 4=非线性负调频DNLFM",
+        "SubPulseFrequency": "子脉冲中心频率 点频脉冲指工作频率 调频脉冲指中心频率",
+        "SubPulseBandWidth": "子脉冲带宽 对调频模式有效，表示双边带宽",
+        "SubPulseWidth": "子脉冲脉冲宽度 信号脉冲宽度（时长）",
+        "HorNoiseTemperature": "水平通道噪声温度",
+        "VerNoiseTemperature": "垂直通道噪声温度",
+        "PulsePoint": "脉冲距离库数 该子脉冲探测的距离库数"
+      }
+    },
+    "CUTCONFIGURATION": {
+      "title": "接收仰角配置块",
+      "RxBeamWidthH": 1.6,
+      "RxBeamWidthV": 1.6,
+      "RxBeamGain": 38,
+      "ProcessMode": 1,
+      "WaveForm": 0,
+      "DealiasingMode": 1,
+      "ScanSpeed": 6,
+      "LogResolution": 30,
+      "DopplerResolution": 30,
+      "Sample1": 64,
+      "Sample2": 64,
+      "StartRange": 0,
+      "PhaseMode": 3,
+      "AtmosphericLoss": 0.01,
+      "MomentsMask": 0,
+      "MomentsSizeMask": 0,
+      "MiscFilterMask": 0,
+      "SQI_Threshold": 0.02,
+      "SIG_Threshold": 10,
+      "CSR_Threshold": 50,
+      "LOG_Threshold": 10,
+      "CPA_Threshold": 50,
+      "PMI_Threshold": 0.02,
+      "DPLOG_Threshold": 0.02,
+      "dBT_Mask": 0,
+      "dBZ_Mask": 0,
+      "Velocity_Mask": 0,
+      "SpectrumWidth_Mask": 0,
+      "DP_Mask": 0,
+      "Direction": 1,
+      "GroundClutterClassifierType": 2,
+      "GroundClutterFilterType": 3,
+      "GroundClutterFilterNotchWidth": 10,
+      "GroundClutterFilterWindow": 1,
+      "Comments": {
+        "RxBeamWidthH": "接收波束水平宽度",
+        "RxBeamWidthV": "接收波束垂直宽度",
+        "RxBeamGain": "接收波束增益",
+        "ProcessMode": "处理模式 1 - PPP 2 - FFT",
+        "WaveForm": "波形类别 0 – CS连续监测 1 – CD连续多普勒 2 – CDX多普勒扩展 3 – Rx Test 4 – BATCH批模式 5 – Dual PRF（双PRF） 6 - Staggered PRT 参差PRT",
+        "DealiasingMode": "速度退模糊方法 1 – 单PRF 2 –双PRF3:2模式 3 –双PRF4:3模式 4 –双PRF 5:4模式",
+        "ScanSpeed": "PPI扫描的方位转速，或RHI扫描的俯仰转速",
+        "LogResolution": "强度数据的距离分辨率",
+        "DopplerResolution": "多普勒数据的距离分辨率",
+        "Sample1": "对应于脉冲重复频率1的采样个数",
+        "Sample2": "对应于脉冲重复频率2的采样个数",
+        "StartRange": "数据探测起始距离",
+        "PhaseMode": "1 – 固定相位 2 – 随机相位 2 – 随机相位",
+        "AtmosphericLoss": "大气衰减 双程大气衰减值，",
+        "MomentsMask": "数据类型掩码",
+        "MomentsSizeMask": "数据大小掩码",
+        "MiscFilterMask": "滤波设置掩码",
+        "SQI_Threshold": "SQI门限",
+        "SIG_Threshold": "SIG门限",
+        "CSR_Threshold": "CSR门限",
+        "LOG_Threshold": "LOG门限",
+        "CPA_Threshold": "CPA门限",
+        "PMI_Threshold": "PMI门限",
+        "DPLOG_Threshold": "DPLOG门限",
+        "dBT_Mask": "dBT质控掩码",
+        "dBZ_Mask": "dBZ质控掩码",
+        "Velocity_Mask": "速度质控掩码",
+        "SpectrumWidth_Mask": "谱宽质控掩码",
+        "DP_Mask": "偏振量质控掩码",
+        "Direction": "天线运行方向 1 – 顺时针 2 – 逆时针",
+        "GroundClutterClassifierType": "地物杂波图类型",
+        "GroundClutterFilterType": "地物滤波类型",
+        "GroundClutterFilterNotchWidth": "地物滤波宽度",
+        "GroundClutterFilterWindow": "滤波窗口类型"
+      }
+    }
+  }
+}
