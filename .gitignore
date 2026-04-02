@@ -380,3 +380,6 @@ FodyWeavers.xsd
 /depends
 *.dll
 /docx
+/build
+/.clangd
+/.vscode

@@ -15,6 +15,8 @@ message("OPENMP FOUND")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${OpenMP_C_FLAGS}")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${OpenMP_CXX_FLAGS}")
 set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${OpenMP_EXE_LINKER_FLAGS}")
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 
 endif()
 
@@ -52,8 +54,13 @@ file(GLOB_RECURSE SRC_DIR_H "${CMAKE_CURRENT_SOURCE_DIR}/*.h")
 file(GLOB_RECURSE SRC_DIR_HPP "${CMAKE_CURRENT_SOURCE_DIR}/*.hpp")
 # 遍历获取source/路径下所有的*.cpp文件列表
 file(GLOB_RECURSE ALL_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
-# 删除*.cpp中的杂项
-file(GLOB_RECURSE OUTALL_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/out/*.cpp")	
+# 删除构建输出和生成目录中的杂项源码
+file(GLOB_RECURSE OUTALL_SRCS
+    "${CMAKE_CURRENT_SOURCE_DIR}/out/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/build/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/build_nmake_test/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/build_vs_test/*.cpp"
+)
 
 list(REMOVE_ITEM ALL_SRCS ${OUTALL_SRCS})
 

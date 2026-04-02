@@ -333,15 +333,19 @@ int main(int argc, char* argv[])
 #else
 
 
+	//string TimelogPath = "G:\\QcTest\\log.txt";
+	//string dirPath = "G:\\QcTest\\YeWuRadar\\";
+	//string region = "nanxun";
+	//string time = "Z_RADR_I_ZK405_20250811100500_O_DOR_YLX1-D_CAP_FMT_RAW"; //2024102114564000
 	string TimelogPath = "G:\\QcTest\\log.txt";
-	string dirPath = "G:\\QcTest\\YeWuRadar\\";
-	string region = "nanxun";
-	string time = "Z_RADR_I_ZK405_20250811100500_O_DOR_YLX1-D_CAP_FMT_RAW"; //2024102114564000
+	string dirPath = "G:\\";
+	string region = "QcTest\\";
+	string time = "Z_RADR_I_XB25310_20250314085300_O_DOR_YLX1-D_CAP_FMT_RAW"; //2024102114564000
 	string inPath = dirPath + region + "\\" + time + ".bin";
 	//OutRawPath = dirPath + region + "\\" + time + "_Original_H_60.raw";
 	OutCanPath = dirPath + region + "\\" + time + "_Original_H_60.can";
-	string HardWareJsonPath = dirPath + region + "\\" + "RadarHardWareConfig_10_ZK505.json";
-	string QcJsonPath = dirPath + region + "\\" + "RadarQcConfig_10_ZK505.json";
+	string HardWareJsonPath = dirPath + region + "\\" + "RadarHardWareConfig_10_ZK406.json";
+	string QcJsonPath = dirPath + region + "\\" + "RadarQcConfig_10_ZK406.json";
 
 #endif
 
