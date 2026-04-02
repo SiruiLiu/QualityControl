@@ -275,7 +275,7 @@ int main(int argc, char* argv[])
 	string TimesRecord;
 	string OutCanPath = "None";
 	string OutRawPath = "None";
-#if 0
+#if 1
 	string inPath;
 	string HardWareJsonPath;
 	string QcJsonPath;
